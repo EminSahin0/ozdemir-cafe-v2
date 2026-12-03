@@ -3,6 +3,8 @@
 
 **GitHub:** https://github.com/EminSahin0/ozdemir-cafe-v2
 **Canlı site:** https://ozdemir-cafe.onrender.com
+**Müşteri brief'i:** [docs/bief.md](docs/bief.md)
+**Brief kanıtı (e-posta):** [docs/brief-kanit/mail.png](docs/brief-kanit/mail.png)
 
 ## Kullanılan Teknolojiler
 
