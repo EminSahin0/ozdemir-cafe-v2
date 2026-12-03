@@ -2,7 +2,7 @@
  Menü yönetim panelinden güncellenir, müşteriler online masa rezervasyonu yapabilir.
 
 **GitHub:** https://github.com/EminSahin0/ozdemir-cafe-v2
-**Canlı site:** (yakında)
+**Canlı site:** https://ozdemir-cafe.onrender.com
 
 ## Kullanılan Teknolojiler
 
