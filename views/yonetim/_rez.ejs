@@ -1,0 +1,30 @@
+<%# Tek bir rezervasyon satırı. Pano ve Rezervasyonlar sayfası ortak kullanır. %>
+<li class="y-oge">
+  <div style="display:grid;gap:.35rem">
+    <div class="y-oge-ust" style="flex-wrap:wrap;gap:.5rem">
+      <span class="rez-zaman"><%= r.tarihMetni %> · <%= r.saat.replace(":", ".") %></span>
+      <span class="etiket etiket-<%= r.durum %>"><%= r.durumMetni %></span>
+    </div>
+    <div><span class="y-oge-ad"><%= r.ad_soyad %></span> · <%= r.kisi %> kişi · <a href="tel:+90<%= r.telefon %>"><%= r.telefonMetni %></a></div>
+    <% if (r.notlar) { %><p class="rez-not"><%= r.notlar %></p><% } %>
+  </div>
+  <div class="y-oge-eylem">
+    <% if (r.durum !== "onaylandi") { %>
+    <form class="y-satir-form" method="post" action="/yonetim/rezervasyonlar/<%= r.id %>/durum">
+      <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="durum" value="onaylandi">
+      <button class="y-btn y-btn-kucuk y-btn-yesil" type="submit">Onayla</button>
+    </form>
+    <% } %>
+    <% if (r.durum !== "reddedildi") { %>
+    <form class="y-satir-form" method="post" action="/yonetim/rezervasyonlar/<%= r.id %>/durum">
+      <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="durum" value="reddedildi">
+      <button class="y-btn y-btn-kucuk y-btn-cizgi" type="submit">Reddet</button>
+    </form>
+    <% } %>
+    <a class="y-btn y-btn-kucuk y-btn-wa" href="<%= r.whatsapp %>" target="_blank" rel="noopener">WhatsApp</a>
+    <form class="y-satir-form" method="post" action="/yonetim/rezervasyonlar/<%= r.id %>/sil" data-onayla="<%= r.ad_soyad %> adına rezervasyon silinsin mi?">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="y-btn y-btn-kucuk y-btn-tehlike" type="submit">Sil</button>
+    </form>
+  </div>
+</li>

@@ -1,0 +1,50 @@
+<%- include("_bas", { baslik: "Ayarlar" }) %>
+<%
+  const hata = (h, a) => h[a] ? `<p class="alan-hata" id="h-${a}">${h[a]}</p>` : "";
+  const aria = (h, a) => h[a] ? `aria-invalid="true" aria-describedby="h-${a}"` : "";
+%>
+<h1>Ayarlar</h1>
+
+<form class="y-form y-kart" method="post" action="/yonetim/ayarlar" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <h2>Çalışma saatleri</h2>
+  <p class="alan-ipucu">Sitedeki “Şu an açık / kapalı” göstergesi, metinler ve rezervasyon saat aralığı bu saatlere göre güncellenir.</p>
+  <div class="alan-ikili">
+    <div class="alan">
+      <label for="a-acilis">Açılış</label>
+      <input id="a-acilis" name="acilis" type="time" value="<%= saatler.acilis %>" required <%- aria(hatalar, 'acilis') %>>
+      <%- hata(hatalar, 'acilis') %>
+    </div>
+    <div class="alan">
+      <label for="a-kapanis">Kapanış</label>
+      <input id="a-kapanis" name="kapanis" type="time" value="<%= saatler.kapanis %>" required <%- aria(hatalar, 'kapanis') %>>
+      <%- hata(hatalar, 'kapanis') %>
+    </div>
+  </div>
+  <div class="y-form-eylem"><button class="y-btn" type="submit">Saatleri kaydet</button></div>
+</form>
+
+<form class="y-form y-kart" method="post" action="/yonetim/sifre" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <h2>Şifre değiştir</h2>
+  <div class="alan">
+    <label for="s-mevcut">Mevcut şifre</label>
+    <input id="s-mevcut" name="mevcut" type="password" required autocomplete="current-password" <%- aria(sifreHatalari, 'mevcut') %>>
+    <%- hata(sifreHatalari, 'mevcut') %>
+  </div>
+  <div class="alan">
+    <label for="s-yeni">Yeni şifre</label>
+    <input id="s-yeni" name="yeni" type="password" required minlength="10" autocomplete="new-password" <%- aria(sifreHatalari, 'yeni') %>>
+    <p class="alan-ipucu">En az 10 karakter.</p>
+    <%- hata(sifreHatalari, 'yeni') %>
+  </div>
+  <div class="alan">
+    <label for="s-yeni2">Yeni şifre (tekrar)</label>
+    <input id="s-yeni2" name="yeni2" type="password" required autocomplete="new-password" <%- aria(sifreHatalari, 'yeni2') %>>
+    <%- hata(sifreHatalari, 'yeni2') %>
+  </div>
+  <div class="y-form-eylem"><button class="y-btn" type="submit">Şifreyi değiştir</button></div>
+</form>
+
+<p class="alan-ipucu">Masalar için yazdırılabilir QR kart: <a href="/qr" target="_blank" rel="noopener">/qr</a></p>
+<%- include("_son") %>

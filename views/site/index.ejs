@@ -1,0 +1,381 @@
+<% const sy = (x) => x.replace(":", "."); const saatMetni = sy(saatler.acilis) + "–" + sy(saatler.kapanis); %>
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Özdemir Cafe · Çilimli, Düzce · Menü ve İletişim</title>
+  <meta name="description" content="Özdemir Cafe, Çilimli/Düzce. Her gün <%= saatMetni %> açık. Sıcak ve soğuk kahveler, çay, pastalar, cheesecake ve kurabiyeler. Güncel menü ve fiyatlar.">
+  <meta name="theme-color" content="#1d2453">
+  <link rel="canonical" href="<%= siteUrl %>/">
+
+  <!-- Paylaşım önizlemesi (WhatsApp, Instagram, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Özdemir Cafe">
+  <meta property="og:title" content="Özdemir Cafe · Çilimli, Düzce">
+  <meta property="og:description" content="Kahveniz hazır, masanız sizi bekliyor. Her gün <%= saatMetni %> açığız.">
+  <meta property="og:url" content="<%= siteUrl %>/">
+  <meta property="og:image" content="<%= siteUrl %>/img/og-paylasim.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="preload" as="image" href="/img/latte-art-sm.webp" imagesrcset="/img/latte-art-sm.webp 600w, /img/latte-art-lg.webp 945w" imagesizes="(min-width: 900px) 40vw, 100vw">
+  <link rel="stylesheet" href="/css/stil.css">
+
+  <!-- Google için işletme bilgisi (schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Özdemir Cafe",
+    "url": "<%= siteUrl %>/",
+    "image": "<%= siteUrl %>/img/og-paylasim.jpg",
+    "telephone": "+905317703482",
+    "priceRange": "₺",
+    "servesCuisine": ["Kahve", "Tatlı"],
+    "hasMenu": "<%= siteUrl %>/#menu",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Çilimli",
+      "addressRegion": "Düzce",
+      "addressCountry": "TR"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "<%= saatler.acilis %>",
+      "closes": "<%= saatler.kapanis %>"
+    }],
+    "sameAs": ["https://www.instagram.com/ozdemircafe_/"]
+  }
+  </script>
+</head>
+<body data-acilis="<%= saatler.acilis %>" data-kapanis="<%= saatler.kapanis %>">
+  <!-- İkonlar: bir kez tanımlanır, sayfada <use> ile tekrar kullanılır -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-tel" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mesaj" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-konum" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-yol" viewBox="0 0 24 24"><path d="M3 11 22 2l-9 19-2-8-8-2z"/></symbol>
+    <symbol id="i-saat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-kamera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-paket" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-grup" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-yildiz" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
+    <symbol id="i-ara" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></symbol>
+    <symbol id="i-kapat" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-sag" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 64 64">
+      <circle cx="27" cy="11.5" r="2.4" fill="currentColor" stroke="none"/><circle cx="37" cy="11.5" r="2.4" fill="currentColor" stroke="none"/>
+      <ellipse cx="32" cy="35" rx="14" ry="18" stroke-width="3.4"/>
+      <path d="M32 31.5c-1.6-1.8 1.6-3 0-5.2M36.5 31.5c-1.6-1.8 1.6-3 0-5.2" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M27.5 35.5h13.5v2.2a6.75 6.75 0 0 1-13.5 0z" fill="currentColor" stroke="none"/>
+      <path d="M40.8 37h1.3a2.5 2.5 0 0 1 0 5h-2.2" stroke-width="1.7"/>
+      <path d="M25.5 47.5h16.5" stroke-width="2" stroke-linecap="round"/>
+      <path d="M25 46c-3-4-3.6-9.5-2-15" stroke-width="1.3" stroke-linecap="round"/>
+      <g fill="currentColor" stroke="none"><ellipse cx="21.7" cy="42" rx="1.2" ry="2.5" transform="rotate(-40 21.7 42)"/><ellipse cx="20.9" cy="37" rx="1.2" ry="2.5" transform="rotate(-20 20.9 37)"/><ellipse cx="21.6" cy="32.2" rx="1.1" ry="2.3" transform="rotate(-5 21.6 32.2)"/><ellipse cx="25.3" cy="39.5" rx="1.1" ry="2.3" transform="rotate(35 25.3 39.5)"/><ellipse cx="24.4" cy="34.6" rx="1" ry="2.1" transform="rotate(25 24.4 34.6)"/></g>
+    </symbol>
+  </svg>
+
+ <!-- üst şerit-->
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust">
+    <div class="kap ust-ic">
+      <a class="marka" href="#" aria-label="Özdemir Cafe ana sayfa">
+        <svg class="marka-logo" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span class="marka-yazi">Özdemir<small>Cafe</small></span>
+      </a>
+      <nav class="ust-nav" aria-label="Ana menü">
+        <a href="#menu">Menü</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#kafemiz">Kafemiz</a>
+        <a href="#rezervasyon">Rezervasyon</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <p class="durum" data-durum="bilinmiyor" aria-live="polite"><span class="durum-nokta" aria-hidden="true"></span><span class="durum-metin">Her gün <%= saatMetni %></span></p>
+    </div>
+  </header>
+
+<!--- giriş bölümü -->
+  <main id="icerik">
+    <!-- GİRİŞ -->
+    <section class="kahraman">
+      <div class="kap kahraman-ic">
+        <div class="kahraman-metin">
+          <p class="ust-baslik">Çilimli · Düzce</p>
+          <h1>Kahveniz hazır, masanız sizi bekliyor.</h1>
+          <p class="giris">Sabah çayından akşam kahvesine kadar her gün <strong><%= saatMetni %></strong> arası açığız. Sıcak ve soğuk kahveler, pastalar, cheesecake ve kurabiyeler bir arada.</p>
+          <div class="eylemler">
+            <a class="btn btn-ana" href="#menu">Menüye göz at</a>
+            <a class="btn btn-cizgi" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%96zdemir+Cafe+%C3%87ilimli+D%C3%BCzce" target="_blank" rel="noopener">
+              <svg class="ikon" aria-hidden="true"><use href="#i-yol"/></svg>Yol tarifi al
+            </a>
+          </div>
+        </div>
+        <div class="kahraman-kolaj">
+          <img class="kolaj-ana" src="/img/latte-art-sm.webp" srcset="/img/latte-art-sm.webp 600w, /img/latte-art-lg.webp 945w" sizes="(min-width: 900px) 40vw, 100vw" width="600" height="794" alt="Ahşap tepside, köpüğünde çiçek deseni olan bir fincan kahve" fetchpriority="high">
+          <img class="kolaj-yan kolaj-1" src="/img/karamel-latte-sm.webp" width="600" height="794" alt="Çiçeklerin yanında katmanlı ice karamel latte ve brownie" loading="lazy" decoding="async">
+          <img class="kolaj-yan kolaj-2" src="/img/orman-meyveli-pasta-sm.webp" width="600" height="800" alt="Üzeri fıstık serpilmiş orman meyveli pasta" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <!-- VİTRİNDEN: yönetim panelinde "vitrin açıklaması" yazılan ürünler -->
+    <% const fiyat = (n) => n.toLocaleString("tr-TR") + " TL"; %>
+    <% if (vitrin.length) { %>
+    <section id="vitrin" class="bolum" aria-labelledby="vitrin-baslik">
+      <div class="kap">
+        <div class="bolum-bas">
+          <p class="ust-baslik">Vitrinden</p>
+          <h2 id="vitrin-baslik">En çok sevilenler</h2>
+        </div>
+        <ul class="vitrin-liste">
+          <% vitrin.forEach((u) => { %>
+          <li class="vitrin-kart">
+            <button type="button" data-buyut="/img/<%= u.foto %>-lg.webp" data-grup="menu" data-baslik="<%= u.ad %>" aria-label="<%= u.ad %> fotoğrafını göster"><img src="/img/<%= u.foto %>-sm.webp" alt="" loading="lazy" decoding="async"></button>
+            <div class="vitrin-govde">
+              <div class="vitrin-ust"><h3><%= u.ad %></h3><span class="vitrin-fiyat"><%= fiyat(u.fiyat) %></span></div>
+              <p><%= u.vitrin_aciklama %></p>
+            </div>
+          </li>
+          <% }) %>
+        </ul>
+      </div>
+    </section>
+    <% } %>
+
+    <!-- MENÜ: veritabanından sunucuda çizilir; JavaScript kapalı olsa da görünür -->
+    <section id="menu" class="bolum menu-bolum" aria-labelledby="menu-baslik">
+      <div class="kap">
+        <div class="bolum-bas">
+          <p class="ust-baslik">Menü</p>
+          <h2 id="menu-baslik">Ne içersiniz?</h2>
+        </div>
+
+        <div class="menu-arac">
+          <label class="arama">
+            <svg class="ikon" aria-hidden="true"><use href="#i-ara"/></svg>
+            <span class="gizli">Menüde ara</span>
+            <input id="menu-ara" type="search" placeholder="Menüde ara… (ör. latte, cheesecake)" autocomplete="off">
+          </label>
+          <nav class="cipler" id="cipler" aria-label="Menü kategorileri">
+            <% kategoriler.forEach((k) => { %><a class="cip" href="#k-<%= k.slug %>" data-kat="<%= k.slug %>"><%= k.ad %></a><% }) %>
+          </nav>
+        </div>
+
+        <div class="menu-kagit">
+          <div id="menu-icerik" class="menu-icerik">
+            <% kategoriler.forEach((k) => { %>
+            <section class="kategori" id="k-<%= k.slug %>" aria-labelledby="kb-<%= k.slug %>">
+              <h3 id="kb-<%= k.slug %>"><%= k.ad %> <small><%= k.urunler.length %> çeşit</small></h3>
+              <ul>
+                <% k.urunler.forEach((u) => { %>
+                <li class="urun" data-ad="<%= u.ad %>">
+                  <span class="urun-ad"><%= u.ad %></span>
+                  <% if (u.foto) { %><button type="button" class="urun-foto" data-buyut="/img/<%= u.foto %>-lg.webp" data-grup="menu" data-baslik="<%= u.ad %>" aria-label="<%= u.ad %> fotoğrafını göster"><img src="/img/<%= u.foto %>-xs.webp" alt="" loading="lazy" decoding="async"></button><% } %>
+                  <span class="urun-cizgi" aria-hidden="true"></span>
+                  <span class="urun-fiyat"><%= fiyat(u.fiyat) %></span>
+                </li>
+                <% }) %>
+              </ul>
+            </section>
+            <% }) %>
+          </div>
+          <p class="sonuc-yok" id="sonuc-yok" hidden>Aradığınızı bulamadık. <a href="https://wa.me/905317703482?text=Merhaba%2C%20men%C3%BCde%20bir%20%C3%BCr%C3%BCn%20sormak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan sorun</a>, hemen yanıtlayalım.</p>
+          <p class="menu-not">Fiyatlara KDV dahildir<% if (guncelleme) { %> · Son güncelleme: <%= guncelleme %><% } %><br>Börek, poğaça ve kavanoz tatlı gibi günlük ürünler için vitrinimize göz atın.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERİ -->
+    <section id="galeri" class="bolum" aria-labelledby="galeri-baslik">
+      <div class="kap">
+        <div class="bolum-bas">
+          <p class="ust-baslik">Galeri</p>
+          <h2 id="galeri-baslik">Bizden kareler</h2>
+        </div>
+        <ul class="galeri">
+          <li><button data-buyut="/img/latte-art-lg.webp" data-grup="galeri" data-baslik="Köpüğünde çiçek deseni olan kahve"><img src="/img/latte-art-sm.webp" width="600" height="794" loading="lazy" decoding="async" alt="Köpüğünde çiçek deseni olan kahve"></button></li>
+          <li><button data-buyut="/img/kurabiye-renkli-lg.webp" data-grup="galeri" data-baslik="Renk renk kalpli kurabiyeler"><img src="/img/kurabiye-renkli-sm.webp" width="600" height="800" loading="lazy" decoding="async" alt="Cam tabakta kalp desenli renkli kurabiyeler"></button></li>
+          <li><button data-buyut="/img/tabela-gece-lg.webp" data-grup="galeri" data-baslik="Akşam ışıklarıyla Özdemir Cafe"><img src="/img/tabela-gece-sm.webp" width="600" height="794" loading="lazy" decoding="async" alt="Gece ışıklı Özdemir Cafe tabelası ve vitrin"></button></li>
+          <li><button data-buyut="/img/ispanakli-borek-lg.webp" data-grup="galeri" data-baslik="Çıtır ıspanaklı börek"><img src="/img/ispanakli-borek-sm.webp" width="600" height="800" loading="lazy" decoding="async" alt="Tabakta katmanları görünen ıspanaklı börekler"></button></li>
+          <li><button data-buyut="/img/orman-meyveli-pasta-lg.webp" data-grup="galeri" data-baslik="Orman meyveli pasta"><img src="/img/orman-meyveli-pasta-sm.webp" width="600" height="800" loading="lazy" decoding="async" alt="Üzeri fıstık serpilmiş bütün orman meyveli pasta"></button></li>
+          <li><button data-buyut="/img/cay-gerbera-lg.webp" data-grup="galeri" data-baslik="İnce belli bardakta demli çay"><img src="/img/cay-gerbera-sm.webp" width="600" height="794" loading="lazy" decoding="async" alt="Pembe gerbera çiçeğinin yanında ince belli bardakta çay"></button></li>
+          <li><button data-buyut="/img/ice-americano-lg.webp" data-grup="galeri" data-baslik="Ice americano"><img src="/img/ice-americano-sm.webp" width="600" height="794" loading="lazy" decoding="async" alt="Çizgili kulplu cam bardakta katmanlı soğuk kahve"></button></li>
+          <li><button data-buyut="/img/mozaik-pasta-lg.webp" data-grup="galeri" data-baslik="Mozaik pasta"><img src="/img/mozaik-pasta-sm.webp" width="600" height="794" loading="lazy" decoding="async" alt="Pembe şeker hamuru fiyonkun yanında mozaik pasta dilimi"></button></li>
+          <li><button data-buyut="/img/pogaca-cay-lg.webp" data-grup="galeri" data-baslik="Poğaça ve çay"><img src="/img/pogaca-cay-sm.webp" width="600" height="794" loading="lazy" decoding="async" alt="Ahşap tahtada poğaça ve çay, arkada kafe salonu"></button></li>
+          <li><button data-buyut="/img/kavanoz-tatli-lg.webp" data-grup="galeri" data-baslik="Kavanoz tatlı"><img src="/img/kavanoz-tatli-sm.webp" width="600" height="794" loading="lazy" decoding="async" alt="Elde tutulan bisküvili kavanoz tatlı"></button></li>
+          <li><button data-buyut="/img/turk-kahvesi-lg.webp" data-grup="galeri" data-baslik="Bol köpüklü Türk kahvesi"><img src="/img/turk-kahvesi-sm.webp" width="600" height="794" loading="lazy" decoding="async" alt="Yeşil yaprakların önünde köpüklü Türk kahvesi"></button></li>
+          <li><button data-buyut="/img/instagram-ayna-lg.webp" data-grup="galeri" data-baslik="Kapımızdaki orkideler"><img src="/img/instagram-ayna-sm.webp" width="600" height="800" loading="lazy" decoding="async" alt="Üzerinde ozdemircafe_ yazan ayna ve beyaz orkideler"></button></li>
+        </ul>
+        <p class="galeri-alt"><a class="btn btn-cizgi" href="https://www.instagram.com/ozdemircafe_/" target="_blank" rel="noopener"><svg class="ikon" aria-hidden="true"><use href="#i-insta"/></svg>Daha fazlası Instagram'da</a></p>
+      </div>
+    </section>
+
+    <!-- KAFEMİZ -->
+    <section id="kafemiz" class="bolum kafemiz" aria-labelledby="kafemiz-baslik">
+      <div class="kap kafemiz-ic">
+        <div>
+          <p class="ust-baslik">Kafemiz</p>
+          <h2 id="kafemiz-baslik">Gün boyu uğrayabileceğiniz bir köşe</h2>
+          <p>Özdemir Cafe, Çilimli'de sabah çayı içip güne başlayabileceğiniz, öğleden sonra bir dilim pastayla mola verebileceğiniz, akşam arkadaşlarınızla buluşabileceğiniz sıcak bir yer. Ferah salonumuzda sizi ağırlamaktan mutluluk duyarız.</p>
+          <ul class="ozellikler">
+            <li><svg class="ikon" aria-hidden="true"><use href="#i-saat"/></svg><div><strong>Her gün açık</strong><span><%= saatMetni %>, hafta sonu dahil</span></div></li>
+            <li><svg class="ikon" aria-hidden="true"><use href="#i-paket"/></svg><div><strong>Paket tatlı</strong><span>Pasta ve cheesecake dilimlerini paketleyip yanınıza veriyoruz</span></div></li>
+            <li><svg class="ikon" aria-hidden="true"><use href="#i-grup"/></svg><div><strong>Grup ve kutlamalar</strong><span>Doğum günü ya da toplantı için önceden yazın, masanızı hazırlayalım</span></div></li>
+          </ul>
+          <a class="btn btn-ana" href="#rezervasyon"><svg class="ikon" aria-hidden="true"><use href="#i-grup"/></svg>Online masa ayırt</a>
+        </div>
+        <div class="kafemiz-foto">
+          <img src="/img/masa-duzeni-sm.webp" width="600" height="794" loading="lazy" decoding="async" alt="Grup için hazırlanmış, tabakları ve çiçekleriyle uzun masa">
+          <img src="/img/mozaik-pasta-ice-latte-sm.webp" width="600" height="794" loading="lazy" decoding="async" alt="Güneşli pencere kenarında mozaik pasta ve soğuk kahve">
+        </div>
+      </div>
+    </section>
+
+    <!-- REZERVASYON: sunucuda doğrulanır, yönetim panelinde listelenir -->
+    <%
+      const d = (alan) => form[alan] ?? "";
+      const hata = (alan) => hatalar[alan] ? `<p class="alan-hata" id="h-${alan}">${hatalar[alan]}</p>` : "";
+      const aria = (alan) => hatalar[alan] ? `aria-invalid="true" aria-describedby="h-${alan}"` : "";
+      const sonSaat = (() => { const [h, m] = saatler.kapanis.split(":").map(Number); const t = h * 60 + m - 60; return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); })();
+      // Açılıştan kapanıştan 1 saat öncesine kadar 15 dakikalık seçenekler (type="time" tarayıcıdan tarayıcıya farklı davrandığı için liste kullanılıyor)
+      const saatSecenekleri = (() => {
+        const dk = (s) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+        const liste = [];
+        for (let t = Math.ceil(dk(saatler.acilis) / 15) * 15; t <= dk(sonSaat); t += 15) liste.push(String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"));
+        return liste;
+      })();
+    %>
+    <!--- rez tanıtımı-->
+    <section id="rezervasyon" class="bolum rezervasyon" aria-labelledby="rez-baslik">
+      <div class="kap rez-ic">
+        <div class="rez-metin">
+          <p class="ust-baslik">Rezervasyon</p>
+          <h2 id="rez-baslik">Masanızı ayırtalım</h2>
+          <p>Doğum günü, arkadaş buluşması ya da toplantı… Formu doldurun, talebinizi görür görmez sizi arayıp ya da WhatsApp'tan yazıp onaylayalım.</p>
+          <ul class="rez-maddeler">
+            <li>Bugünden itibaren 60 gün içine</li>
+            <li><%= sy(saatler.acilis) %> ile <%= sy(sonSaat) %> arası</li>
+            <li>40 kişiden kalabalık gruplar için <a href="tel:+905317703482">bizi arayın</a></li>
+          </ul>
+        </div>
+
+        <!--- rez formu-->
+        <form class="rez-form" method="post" action="/rezervasyon#rezervasyon" novalidate data-dogrula>
+          <% if (hatalar.genel) { %><p class="form-uyari" role="alert"><%= hatalar.genel %></p><% } else if (Object.keys(hatalar).length) { %><p class="form-uyari" role="alert">Lütfen işaretli alanları düzeltin.</p><% } %>
+
+          <div class="alan">
+            <label for="r-ad">Ad soyad</label>
+            <input id="r-ad" name="ad_soyad" value="<%= d('ad_soyad') %>" required minlength="3" maxlength="60" autocomplete="name" <%- aria('ad_soyad') %>>
+            <%- hata('ad_soyad') %>
+          </div>
+          <div class="alan">
+            <label for="r-tel">Cep telefonu</label>
+            <input id="r-tel" name="telefon" type="tel" inputmode="tel" value="<%= d('telefon') %>" required placeholder="0532 123 45 67" pattern="[\d\s()+\-]{10,17}" autocomplete="tel" <%- aria('telefon') %>>
+            <%- hata('telefon') %>
+          </div>
+          <div class="alan-ikili">
+            <div class="alan">
+              <label for="r-tarih">Tarih</label>
+              <input id="r-tarih" name="tarih" type="date" value="<%= d('tarih') %>" required min="<%= tarihMin %>" max="<%= tarihMax %>" <%- aria('tarih') %>>
+              <%- hata('tarih') %>
+            </div>
+            <div class="alan">
+              <label for="r-saat">Saat</label>
+              <select id="r-saat" name="saat" required <%- aria('saat') %>>
+                <option value="">Saat seçin</option>
+                <% saatSecenekleri.forEach((s) => { %><option value="<%= s %>"<%= d('saat') === s ? " selected" : "" %>><%= sy(s) %></option><% }) %>
+              </select>
+              <%- hata('saat') %>
+            </div>
+          </div>
+          <div class="alan">
+            <label for="r-kisi">Kişi sayısı</label>
+            <input id="r-kisi" name="kisi" type="number" inputmode="numeric" value="<%= d('kisi') || 2 %>" required min="1" max="40" <%- aria('kisi') %>>
+            <%- hata('kisi') %>
+          </div>
+          <div class="alan">
+            <label for="r-not">Not <span class="istege-bagli">(isteğe bağlı)</span></label>
+            <textarea id="r-not" name="notlar" rows="3" maxlength="300" placeholder="Ör. doğum günü, pasta isteği, cam kenarı" <%- aria('notlar') %>><%= d('notlar') %></textarea>
+            <%- hata('notlar') %>
+          </div>
+          <!-- Botlar için tuzak alan; insanlar görmez -->
+          <div class="gizli" aria-hidden="true"><label>Web siteniz <input name="web_sitesi" tabindex="-1" autocomplete="off"></label></div>
+
+          <button class="btn btn-ana rez-gonder" type="submit">Rezervasyon talebi gönder</button>
+          <p class="rez-kvkk">Bilgileriniz yalnızca rezervasyonunuz için kullanılır ve üçüncü kişilerle paylaşılmaz.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section id="iletisim" class="bolum iletisim" aria-labelledby="iletisim-baslik">
+      <div class="kap iletisim-ic">
+        <div>
+          <p class="ust-baslik">İletişim</p>
+          <h2 id="iletisim-baslik">Bize uğrayın</h2>
+          <p class="durum durum-buyuk" data-durum="bilinmiyor"><span class="durum-nokta" aria-hidden="true"></span><span class="durum-metin">Her gün <%= saatMetni %></span></p>
+          <ul class="iletisim-liste">
+            <li><svg class="ikon" aria-hidden="true"><use href="#i-konum"/></svg><div><span>Adres</span><strong>Çilimli, Düzce</strong></div></li>
+            <li><svg class="ikon" aria-hidden="true"><use href="#i-saat"/></svg><div><span>Çalışma saatleri</span><strong>Her gün <%= saatMetni %></strong></div></li>
+            <li><svg class="ikon" aria-hidden="true"><use href="#i-tel"/></svg><div><span>Telefon</span><a href="tel:+905317703482"><strong>0531 770 34 82</strong></a></div></li>
+            <li><svg class="ikon" aria-hidden="true"><use href="#i-insta"/></svg><div><span>Instagram</span><a href="https://www.instagram.com/ozdemircafe_/" target="_blank" rel="noopener"><strong>@ozdemircafe_</strong></a></div></li>
+          </ul>
+          <div class="eylemler">
+            <a class="btn btn-altin" href="https://www.google.com/maps/search/?api=1&amp;query=%C3%96zdemir+Cafe+%C3%87ilimli+D%C3%BCzce" target="_blank" rel="noopener"><svg class="ikon" aria-hidden="true"><use href="#i-yol"/></svg>Yol tarifi al</a>
+            <a class="btn btn-acik" href="https://wa.me/905317703482?text=Merhaba%20%C3%96zdemir%20Cafe%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><svg class="ikon" aria-hidden="true"><use href="#i-mesaj"/></svg>WhatsApp</a>
+            <a class="btn btn-acik" href="https://www.google.com/search?kgmid=/g/11zyn8g7xf" target="_blank" rel="noopener"><svg class="ikon" aria-hidden="true"><use href="#i-yildiz"/></svg>Google yorumları</a>
+          </div>
+          <p class="yorum-not">Memnun kaldıysanız Google'da birkaç kelime yazmanız bize çok yardımcı olur.</p>
+        </div>
+        <div class="harita">
+          <iframe title="Özdemir Cafe konumu, Google Haritalar" src="https://maps.google.com/maps?q=%C3%96zdemir%20Cafe%20%C3%87ilimli%20D%C3%BCzce&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+<!---alt bilgi  -->
+  <footer class="alt">
+    <div class="kap alt-ic">
+      <a class="marka" href="#" aria-label="Sayfa başına dön">
+        <svg class="marka-logo" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span class="marka-yazi">Özdemir<small>Cafe</small></span>
+      </a>
+      <p>© <span id="yil">2026</span> Özdemir Cafe · Çilimli, Düzce</p>
+      <p class="alt-linkler"><a href="https://www.instagram.com/ozdemircafe_/" target="_blank" rel="noopener">Instagram</a> · <a href="/qr">Masa QR kartı</a></p>
+    </div>
+  </footer>
+
+  <!-- Telefonda altta sabit hızlı işlem çubuğu -->
+  <nav class="hizli-bar" aria-label="Hızlı iletişim">
+    <a href="tel:+905317703482"><svg class="ikon" aria-hidden="true"><use href="#i-tel"/></svg>Ara</a>
+    <a href="https://wa.me/905317703482?text=Merhaba%20%C3%96zdemir%20Cafe%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener"><svg class="ikon" aria-hidden="true"><use href="#i-mesaj"/></svg>WhatsApp</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=%C3%96zdemir+Cafe+%C3%87ilimli+D%C3%BCzce" target="_blank" rel="noopener"><svg class="ikon" aria-hidden="true"><use href="#i-yol"/></svg>Yol tarifi</a>
+  </nav>
+
+  <!-- Fotoğraf büyüteci -->
+  <dialog id="buyutec" class="buyutec" aria-label="Fotoğraf görüntüleyici">
+    <button class="buyutec-kapat" type="button" aria-label="Kapat"><svg class="ikon" aria-hidden="true"><use href="#i-kapat"/></svg></button>
+    <button class="buyutec-ok sol" type="button" aria-label="Önceki fotoğraf"><svg class="ikon" aria-hidden="true"><use href="#i-sol"/></svg></button>
+    <figure>
+      <img alt="">
+      <figcaption><span class="buyutec-baslik"></span> <span class="buyutec-sayac"></span></figcaption>
+    </figure>
+    <button class="buyutec-ok sag" type="button" aria-label="Sonraki fotoğraf"><svg class="ikon" aria-hidden="true"><use href="#i-sag"/></svg></button>
+  </dialog>
+
+  <script src="/js/uygulama.js"></script>
+</body>
+</html>

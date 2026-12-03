@@ -1,0 +1,46 @@
+<%- include("_bas", { baslik: "Kategoriler" }) %>
+<%
+  const hata = (a) => hatalar[a] ? `<p class="alan-hata" id="h-${a}">${hatalar[a]}</p>` : "";
+  const aria = (a) => hatalar[a] ? `aria-invalid="true" aria-describedby="h-${a}"` : "";
+%>
+<div class="y-bas">
+  <div>
+    <h1>Kategoriler</h1>
+    <p class="y-alt-baslik">Menüdeki bölümler. Sıra numarası küçük olan önce görünür.</p>
+  </div>
+</div>
+
+<form class="y-filtre y-kart" method="post" action="/yonetim/kategoriler" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="alan" style="flex:3 1 220px">
+    <label for="k-ad">Yeni kategori adı</label>
+    <input id="k-ad" name="ad" value="<%= yeni.ad ?? "" %>" required minlength="2" maxlength="40" placeholder="ör. Kahvaltılıklar" <%- aria('ad') %>>
+    <%- hata('ad') %>
+  </div>
+  <div class="alan" style="flex:1 1 90px">
+    <label for="k-sira">Sıra</label>
+    <input id="k-sira" name="sira" type="number" min="0" max="999" value="<%= yeni.sira ?? "" %>" placeholder="en sona" <%- aria('sira') %>>
+    <%- hata('sira') %>
+  </div>
+  <button class="y-btn" type="submit">+ Ekle</button>
+</form>
+
+<ul class="y-liste">
+  <% kategoriler.forEach((k) => { %>
+  <li class="y-oge">
+    <div>
+      <div class="y-oge-ad"><%= k.sira %>. <%= k.ad %></div>
+      <div class="y-oge-alt"><%= k.urun_sayisi %> ürün · bağlantı: #k-<%= k.slug %></div>
+    </div>
+    <div class="y-oge-eylem">
+      <a class="y-btn y-btn-kucuk y-btn-cizgi" href="/yonetim/urunler?kategori=<%= k.id %>">Ürünleri</a>
+      <a class="y-btn y-btn-kucuk y-btn-cizgi" href="/yonetim/kategoriler/<%= k.id %>">Düzenle</a>
+      <form class="y-satir-form" method="post" action="/yonetim/kategoriler/<%= k.id %>/sil" data-onayla="“<%= k.ad %>” kategorisi silinsin mi?">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="y-btn y-btn-kucuk y-btn-tehlike" type="submit" <%= k.urun_sayisi ? `title="Önce içindeki ${k.urun_sayisi} ürünü taşıyın veya silin"` : "" %>>Sil</button>
+      </form>
+    </div>
+  </li>
+  <% }) %>
+</ul>
+<%- include("_son") %>

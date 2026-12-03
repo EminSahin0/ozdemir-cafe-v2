@@ -1,0 +1,28 @@
+<%- include("_bas", { baslik: "Kategoriyi düzenle" }) %>
+<%
+  const hata = (a) => hatalar[a] ? `<p class="alan-hata" id="h-${a}">${hatalar[a]}</p>` : "";
+  const aria = (a) => hatalar[a] ? `aria-invalid="true" aria-describedby="h-${a}"` : "";
+%>
+<div class="y-bas">
+  <h1>Kategoriyi düzenle</h1>
+  <a href="/yonetim/kategoriler">← Kategorilere dön</a>
+</div>
+
+<form class="y-form y-kart" method="post" action="/yonetim/kategoriler/<%= kategori.id %>" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="alan">
+    <label for="k-ad">Kategori adı</label>
+    <input id="k-ad" name="ad" value="<%= kategori.ad ?? "" %>" required minlength="2" maxlength="40" <%- aria('ad') %>>
+    <%- hata('ad') %>
+  </div>
+  <div class="alan">
+    <label for="k-sira">Sıra</label>
+    <input id="k-sira" name="sira" type="number" min="0" max="999" value="<%= kategori.sira ?? "" %>" <%- aria('sira') %>>
+    <%- hata('sira') %>
+  </div>
+  <div class="y-form-eylem">
+    <button class="y-btn" type="submit">Kaydet</button>
+    <a class="y-btn y-btn-cizgi" href="/yonetim/kategoriler">Vazgeç</a>
+  </div>
+</form>
+<%- include("_son") %>

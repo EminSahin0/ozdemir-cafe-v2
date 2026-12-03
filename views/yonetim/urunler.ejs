@@ -1,0 +1,58 @@
+<%- include("_bas", { baslik: "Ürünler" }) %>
+<div class="y-bas">
+  <div>
+    <h1>Ürünler</h1>
+    <p class="y-alt-baslik"><%= urunler.length %> ürün<%= q || kategori ? " (filtreli)" : "" %></p>
+  </div>
+  <a class="y-btn" href="/yonetim/urunler/yeni<%= kategori ? `?kategori=${kategori}` : "" %>">+ Yeni ürün</a>
+</div>
+
+<form class="y-filtre y-kart" method="get" action="/yonetim/urunler" role="search">
+  <div class="alan">
+    <label for="f-q">Ürün ara</label>
+    <input id="f-q" name="q" type="search" value="<%= q %>" placeholder="ör. latte">
+  </div>
+  <div class="alan">
+    <label for="f-kat">Kategori</label>
+    <select id="f-kat" name="kategori" data-otomatik>
+      <option value="">Tüm kategoriler</option>
+      <% kategoriler.forEach((k) => { %><option value="<%= k.id %>" <%= kategori === k.id ? "selected" : "" %>><%= k.ad %></option><% }) %>
+    </select>
+  </div>
+  <button class="y-btn y-btn-cizgi" type="submit">Ara</button>
+</form>
+
+<% if (urunler.length) { %>
+<ul class="y-liste">
+  <% urunler.forEach((u) => { %>
+  <li class="y-oge <%= u.aktif ? "" : "y-oge-gizli" %>">
+    <div class="y-oge-ust">
+      <% if (u.foto) { %><img src="/img/<%= u.foto %>-xs.webp" alt="" loading="lazy"><% } else { %><span class="foto-yok" aria-hidden="true"></span><% } %>
+      <div>
+        <div class="y-oge-ad"><%= u.ad %></div>
+        <div class="y-oge-alt">
+          <%= u.kategori %>
+          <% if (!u.aktif) { %> · <span class="etiket">Menüde gizli</span><% } %>
+          <% if (u.vitrin_aciklama && u.foto) { %> · <span class="etiket etiket-vitrin">Vitrinde</span><% } %>
+        </div>
+      </div>
+      <span class="y-oge-fiyat"><%= u.fiyat.toLocaleString("tr-TR") %> TL</span>
+    </div>
+    <div class="y-oge-eylem">
+      <a class="y-btn y-btn-kucuk y-btn-cizgi" href="/yonetim/urunler/<%= u.id %>">Düzenle</a>
+      <form class="y-satir-form" method="post" action="/yonetim/urunler/<%= u.id %>/gorunurluk">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="y-btn y-btn-kucuk y-btn-cizgi" type="submit"><%= u.aktif ? "Gizle" : "Menüde göster" %></button>
+      </form>
+      <form class="y-satir-form" method="post" action="/yonetim/urunler/<%= u.id %>/sil" data-onayla="“<%= u.ad %>” kalıcı olarak silinsin mi? Sadece bugünlük kaldırmak istiyorsanız “Gizle”yi kullanın.">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="y-btn y-btn-kucuk y-btn-tehlike" type="submit">Sil</button>
+      </form>
+    </div>
+  </li>
+  <% }) %>
+</ul>
+<% } else { %>
+  <p class="y-bos">Aramaya uyan ürün bulunamadı.</p>
+<% } %>
+<%- include("_son") %>

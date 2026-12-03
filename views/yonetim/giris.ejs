@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giriş · Özdemir Cafe Yönetim</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/css/yonetim.css">
+</head>
+<body class="giris-sayfa">
+  <main>
+    <form class="giris-kart" method="post" action="/yonetim/giris">
+      <img src="/img/favicon.svg" width="64" height="64" alt="" style="margin-inline:auto">
+      <h1>Yönetim girişi</h1>
+      <% if (hata) { %><p class="y-bildirim y-bildirim-hata" role="alert"><%= hata %></p><% } %>
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <input type="hidden" name="donus" value="<%= donus %>">
+      <div class="alan">
+        <label for="g-kullanici">Kullanıcı adı</label>
+        <input id="g-kullanici" name="kullanici" value="<%= kullanici %>" required autocomplete="username" autocapitalize="none" <%= kullanici ? "" : "autofocus" %>>
+      </div>
+      <div class="alan">
+        <label for="g-sifre">Şifre</label>
+        <input id="g-sifre" name="sifre" type="password" required autocomplete="current-password" <%= kullanici ? "autofocus" : "" %>>
+      </div>
+      <button class="y-btn" type="submit">Giriş yap</button>
+      <a href="/" style="text-align:center;font-size:.9rem">← Siteye dön</a>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<%- include("_bas", { baslik: "Pano" }) %>
+<div class="y-bas">
+  <div>
+    <h1>Hoş geldiniz</h1>
+    <p class="y-alt-baslik"><%= bugunMetni %></p>
+  </div>
+  <a class="y-btn" href="/yonetim/urunler/yeni">+ Yeni ürün</a>
+</div>
+
+<div class="y-sayaclar">
+  <a class="y-sayac <%= sayilar.bekleyen ? 'y-sayac-vurgu' : '' %>" href="/yonetim/rezervasyonlar?durum=bekliyor"><strong><%= sayilar.bekleyen %></strong><span>Onay bekleyen rezervasyon</span></a>
+  <a class="y-sayac" href="/yonetim/rezervasyonlar?zaman=bugun"><strong><%= sayilar.bugun %></strong><span>Bugünkü rezervasyon</span></a>
+  <a class="y-sayac" href="/yonetim/urunler"><strong><%= sayilar.aktif_urun %></strong><span>Menüdeki ürün</span></a>
+  <a class="y-sayac" href="/yonetim/urunler"><strong><%= sayilar.gizli_urun %></strong><span>Gizlenmiş ürün</span></a>
+</div>
+
+<section style="display:grid;gap:.75rem">
+  <h2>Bugünün rezervasyonları</h2>
+  <% if (bugunku.length) { %>
+    <ul class="y-liste"><% bugunku.forEach((r) => { %><%- include("_rez", { r }) %><% }) %></ul>
+  <% } else { %>
+    <p class="y-bos">Bugün için rezervasyon yok.</p>
+  <% } %>
+</section>
+<%- include("_son") %>

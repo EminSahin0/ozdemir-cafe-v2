@@ -1,0 +1,20 @@
+<%- include("_sade-bas", { baslik: "Rezervasyon talebiniz alındı" }) %>
+    <h1>Talebiniz bize ulaştı</h1>
+    <% if (rez) { %>
+      <p>Teşekkürler <%= rez.ad_soyad.split(" ")[0] %>! Rezervasyonunuzu en kısa sürede <strong><%= rez.telefonMetni %></strong> numarasından arayarak ya da WhatsApp'tan yazarak onaylayacağız.</p>
+      <div class="ozet" aria-label="Rezervasyon özeti">
+        <div><span>Tarih</span><strong><%= rez.tarihMetni %></strong></div>
+        <div><span>Saat</span><strong><%= rez.saat.replace(":", ".") %></strong></div>
+        <div><span>Kişi</span><strong><%= rez.kisi %></strong></div>
+        <% if (rez.notlar) { %><div><span>Not</span><strong><%= rez.notlar %></strong></div><% } %>
+        <div><span>Talep no</span><strong>#<%= rez.id %></strong></div>
+      </div>
+      <p>Acil bir değişiklik olursa bize WhatsApp'tan yazabilirsiniz.</p>
+      <a class="btn" href="https://wa.me/905317703482?text=<%= encodeURIComponent(`Merhaba, #${rez.id} numaralı rezervasyon talebim hakkında yazıyorum.`) %>" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
+    <% } else { %>
+      <p>Rezervasyon talebiniz alındı. En kısa sürede sizinle iletişime geçeceğiz.</p>
+    <% } %>
+    <a class="btn btn-cizgi" href="/#menu">Menüye dön</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Render "Blueprint" tanımı: Render panelinde New → Blueprint ile bu repo seçilince
+# web servisi bu ayarlarla kendiliğinden oluşturulur.
+services:
+  - type: web
+    name: ozdemir-cafe
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/saatler
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: SESSION_SECRET
+        generateValue: true      # Render rastgele üretir
+      - key: DATABASE_URL
+        sync: false              # Neon'dan alınan adres panelden elle girilir
+      - key: ADMIN_KULLANICI
+        sync: false
+      - key: ADMIN_SIFRE
+        sync: false
+      - key: SITE_URL
+        sync: false

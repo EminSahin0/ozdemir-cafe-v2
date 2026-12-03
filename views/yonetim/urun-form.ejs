@@ -1,0 +1,84 @@
+<% const duzenle = Boolean(urun.id); %>
+<%- include("_bas", { baslik: duzenle ? "Ürünü düzenle" : "Yeni ürün" }) %>
+<%
+  const d = (a) => urun[a] ?? "";
+  const hata = (a) => hatalar[a] ? `<p class="alan-hata" id="h-${a}">${hatalar[a]}</p>` : "";
+  const aria = (a) => hatalar[a] ? `aria-invalid="true" aria-describedby="h-${a}"` : "";
+%>
+<div class="y-bas">
+  <h1><%= duzenle ? "Ürünü düzenle" : "Yeni ürün" %></h1>
+  <a href="/yonetim/urunler">← Ürünlere dön</a>
+</div>
+
+<form class="y-form y-kart" method="post" action="<%= duzenle ? `/yonetim/urunler/${urun.id}` : "/yonetim/urunler" %>" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <% if (Object.keys(hatalar).length) { %><p class="y-bildirim y-bildirim-hata" role="alert">Kaydedilmedi. Lütfen işaretli alanları düzeltin.</p><% } %>
+
+  <div class="alan">
+    <label for="u-ad">Ürün adı</label>
+    <input id="u-ad" name="ad" value="<%= d('ad') %>" required minlength="2" maxlength="60" <%- aria('ad') %>>
+    <%- hata('ad') %>
+  </div>
+
+  <div class="alan-ikili">
+    <div class="alan">
+      <label for="u-kat">Kategori</label>
+      <select id="u-kat" name="kategori_id" required <%- aria('kategori_id') %>>
+        <option value="">Seçin…</option>
+        <% kategoriler.forEach((k) => { %><option value="<%= k.id %>" <%= String(d('kategori_id')) === String(k.id) ? "selected" : "" %>><%= k.ad %></option><% }) %>
+      </select>
+      <%- hata('kategori_id') %>
+    </div>
+    <div class="alan">
+      <label for="u-fiyat">Fiyat (TL)</label>
+      <input id="u-fiyat" name="fiyat" type="number" inputmode="numeric" min="1" max="10000" step="1" value="<%= d('fiyat') %>" required <%- aria('fiyat') %>>
+      <%- hata('fiyat') %>
+    </div>
+  </div>
+
+  <div class="alan">
+    <label for="u-foto">Fotoğraf <span class="alan-ipucu">(isteğe bağlı)</span></label>
+    <div style="display:flex;gap:.75rem;align-items:center">
+      <img class="foto-onizleme" id="foto-onizleme" alt="" <%- fotolar.includes(d('foto')) ? `src="/img/${d('foto')}-xs.webp"` : "hidden" %>>
+      <select id="u-foto" name="foto" <%- aria('foto') %> style="flex:1">
+        <option value="">Fotoğraf yok</option>
+        <% fotolar.forEach((f) => { %><option value="<%= f %>" <%= d('foto') === f ? "selected" : "" %>><%= f %></option><% }) %>
+      </select>
+    </div>
+    <p class="alan-ipucu">Yeni fotoğraf eklemek için public/img klasörüne ad-xs.webp, ad-sm.webp ve ad-lg.webp dosyalarını koyun.</p>
+    <%- hata('foto') %>
+  </div>
+
+  <div class="alan">
+    <label for="u-vitrin">Vitrin açıklaması <span class="alan-ipucu">(doldurulursa ürün “En çok sevilenler”de çıkar)</span></label>
+    <input id="u-vitrin" name="vitrin_aciklama" value="<%= d('vitrin_aciklama') %>" maxlength="80" placeholder="ör. Meyve sosu ve beyaz çikolatayla" <%- aria('vitrin_aciklama') %>>
+    <%- hata('vitrin_aciklama') %>
+  </div>
+
+  <div class="alan-ikili">
+    <div class="alan">
+      <label for="u-sira">Sıra</label>
+      <input id="u-sira" name="sira" type="number" inputmode="numeric" min="0" max="999" value="<%= d('sira') %>" placeholder="0" <%- aria('sira') %>>
+      <p class="alan-ipucu">Küçük sayı kategoride önce görünür.</p>
+      <%- hata('sira') %>
+    </div>
+    <div class="alan" style="align-content:center">
+      <label class="onay-kutusu"><input type="checkbox" name="aktif" <%= urun.aktif ? "checked" : "" %>> Menüde göster</label>
+    </div>
+  </div>
+
+  <div class="y-form-eylem">
+    <button class="y-btn" type="submit"><%= duzenle ? "Değişiklikleri kaydet" : "Ürünü ekle" %></button>
+    <a class="y-btn y-btn-cizgi" href="/yonetim/urunler">Vazgeç</a>
+  </div>
+</form>
+
+<script>
+  // Fotoğraf seçilince küçük önizlemeyi güncelle
+  document.getElementById("u-foto").addEventListener("change", (e) => {
+    const img = document.getElementById("foto-onizleme");
+    img.hidden = !e.target.value;
+    if (e.target.value) img.src = `/img/${e.target.value}-xs.webp`;
+  });
+</script>
+<%- include("_son") %>

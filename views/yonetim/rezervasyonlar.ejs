@@ -1,0 +1,38 @@
+<%- include("_bas", { baslik: "Rezervasyonlar" }) %>
+<!--- rez başlığı altında kayıtlar ---> 
+<div class="y-bas">
+  <div>
+    <h1>Rezervasyonlar</h1>
+    <p class="y-alt-baslik"><%= rezervasyonlar.length %> kayıt</p>
+  </div>
+</div>
+
+<!--- listeyi filtrelemeye yarayan kutular --->
+<form class="y-filtre y-kart" method="get" action="/yonetim/rezervasyonlar">
+  <div class="alan">
+    <label for="f-zaman">Zaman</label>
+    <select id="f-zaman" name="zaman" data-otomatik>
+      <% [["yaklasan", "Bugün ve sonrası"], ["bugun", "Sadece bugün"], ["gecmis", "Geçmiş"], ["tumu", "Tümü"]].forEach(([d, ad]) => { %>
+        <option value="<%= d %>" <%= zaman === d ? "selected" : "" %>><%= ad %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="alan">
+    <label for="f-durum">Durum</label>
+    <select id="f-durum" name="durum" data-otomatik>
+      <option value="">Hepsi</option>
+      <% Object.entries(DURUMLAR).forEach(([d, ad]) => { %>
+        <option value="<%= d %>" <%= durum === d ? "selected" : "" %>><%= ad %></option>
+      <% }) %>
+    </select>
+  </div>
+  <noscript><button class="y-btn" type="submit">Filtrele</button></noscript>
+</form>
+
+<!---  Filtreye uyan rezervasyon varsa her biri için _rez.ejs şablonunu çağırıp bir satır çizer.-->
+<% if (rezervasyonlar.length) { %>
+  <ul class="y-liste"><% rezervasyonlar.forEach((r) => { %><%- include("_rez", { r }) %><% }) %></ul>
+<% } else { %>
+  <p class="y-bos">Bu filtreye uyan rezervasyon yok.</p>
+<% } %>
+<%- include("_son") %>

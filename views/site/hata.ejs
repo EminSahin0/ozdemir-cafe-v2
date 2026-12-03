@@ -1,0 +1,8 @@
+<%- include("_sade-bas", { baslik: "Bir sorun oluştu" }) %>
+    <h1>Bir şeyler ters gitti</h1>
+    <p><%= typeof mesaj !== "undefined" ? mesaj : "Beklenmeyen bir hata oluştu. Biraz sonra tekrar deneyin ya da bizi arayın: 0531 770 34 82." %></p>
+    <p style="font-size:.8rem">Hata kodu: <code><%= kod %></code></p>
+    <a class="btn" href="/">Ana sayfaya dön</a>
+  </main>
+</body>
+</html>
